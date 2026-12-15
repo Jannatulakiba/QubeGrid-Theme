@@ -60,10 +60,10 @@ export function UrlField({
         placeholder={placeholder}
         aria-invalid={Boolean(error)}
         aria-describedby={error || helperText ? messageId : undefined}
-        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#16203A] shadow-xs transition focus:ring-2 focus:outline-none ${
+        className={`h-11 w-full rounded-lg border bg-white px-3.5 text-sm text-[#16203A] shadow-2xs transition focus:ring-2 focus:outline-none ${
           error
             ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-            : "border-slate-300 focus:border-[#2743D6] focus:ring-[#2743D6]/20"
+            : "border-slate-200 focus:border-[#2743D6] focus:ring-[#2743D6]/20"
         }`}
       />
       {error ? (

@@ -11,10 +11,9 @@ interface HeroSectionProps {
 }
 
 /**
- * Wireframe-style hero: an inset rounded box with a soft secondary tint,
- * heading/subheading/button left-aligned. The background image sits in its
- * own column on wide containers and is hidden below `@lg`, so mobile gets
- * a stacked text-only hero (container queries, not viewport breakpoints).
+ * Cohesive deep-navy hero with subtle primary-color gradient, white text,
+ * secondary accent pill, strong-contrast CTA button, and clean SVG artwork
+ * in a two-column `@lg` layout (text-only stacked on mobile).
  */
 export function HeroSection({ storeName, hero }: HeroSectionProps) {
   if (!hero.enabled) {
@@ -31,29 +30,37 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
   return (
     <section
       aria-label="Hero banner"
-      className="mx-4 my-5 grid grid-cols-1 overflow-hidden rounded-xl border border-black/5 @lg:mx-6 @lg:grid-cols-2"
-      // Soft tint of the secondary color over white: stays light for any
-      // user-chosen color, so dark heading text always keeps contrast.
+      className="mx-4 my-6 grid grid-cols-1 overflow-hidden rounded-2xl border border-white/10 shadow-sm @lg:mx-8 @lg:my-8 @lg:grid-cols-2"
       style={{
-        backgroundColor: "color-mix(in srgb, var(--theme-secondary) 16%, #FFFFFF)",
+        background:
+          "linear-gradient(135deg, #16203A 0%, color-mix(in srgb, var(--theme-primary) 28%, #16203A) 100%)",
       }}
     >
-      <div className="px-6 py-8 @lg:px-8 @lg:py-12">
+      <div className="flex flex-col justify-center px-6 py-10 text-white @lg:px-10 @lg:py-14">
+        <span
+          className="inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide"
+          style={{
+            backgroundColor: "var(--theme-secondary)",
+            color: "var(--theme-secondary-contrast)",
+          }}
+        >
+          {storeName} Essentials
+        </span>
         <h2
-          className="max-w-xl text-2xl font-bold tracking-tight break-words text-[#16203A] @lg:text-4xl"
+          className="mt-4 max-w-xl text-2xl font-bold tracking-tight break-words text-white @lg:text-4xl"
           style={{ fontFamily: "var(--theme-heading-font)" }}
         >
           {heading}
         </h2>
-        <p className="mt-3 max-w-lg text-sm break-words text-slate-600 @lg:text-base">
+        <p className="mt-3 max-w-lg text-base leading-relaxed break-words text-slate-200">
           {subheading}
         </p>
-        <div className="mt-6">
+        <div className="mt-7">
           <a
             href={safeButtonHref}
             title={`Preview link: ${safeButtonHref}`}
             onClick={(e) => e.preventDefault()}
-            className="inline-flex max-w-full items-center rounded-lg px-4 py-2.5 text-sm font-semibold break-words shadow-xs transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#16203A] focus-visible:outline-none"
+            className="inline-flex max-w-full items-center rounded-xl px-5 py-3 text-sm font-semibold break-words ring-1 ring-white/25 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             style={{
               backgroundColor: "var(--theme-primary)",
               color: "var(--theme-primary-contrast)",
@@ -64,7 +71,7 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
         </div>
       </div>
 
-      <div className="hidden @lg:block">
+      <div className="hidden bg-[#16203A] @lg:block">
         <SafeImage
           src={hero.imageUrl}
           fallbackSrc={DEFAULT_THEME.hero.imageUrl}

@@ -5,10 +5,9 @@ import { StorefrontPreview } from "@/components/preview/StorefrontPreview";
 import { useThemeEditor } from "@/hooks/useThemeEditor";
 
 /**
- * Editor shell from the wireframe: a full-width dark top bar (title +
- * Desktop|Mobile switch) above two panes — customization panel left,
- * live storefront preview right. Wrapped in a rounded card on wide
- * screens, full-bleed on mobile.
+ * Editor shell: slim dark top bar (product name left, segmented
+ * Desktop/Mobile control right) above two panes — customization panel left,
+ * live storefront preview right.
  */
 export function ThemeEditor() {
   const {
@@ -22,22 +21,34 @@ export function ThemeEditor() {
   } = useThemeEditor();
 
   const modeClass = (active: boolean) =>
-    `rounded px-2 py-1 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none ${
-      active ? "text-white underline underline-offset-4" : "text-slate-400 hover:text-white"
+    `rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none ${
+      active
+        ? "bg-[#2743D6] text-white shadow-xs"
+        : "text-slate-300 hover:bg-white/10 hover:text-white"
     }`;
 
   return (
-    <div className="min-h-screen bg-[#E8ECF4] p-0 lg:p-4">
-      <main className="flex min-h-screen flex-col overflow-hidden bg-white lg:h-[calc(100vh-2rem)] lg:min-h-0 lg:rounded-2xl lg:border lg:border-slate-200 lg:shadow-xl">
-        {/* Top bar: theme editor title + preview mode switch */}
-        <header className="flex shrink-0 items-center justify-between gap-3 bg-[#16203A] px-5 py-3">
-          <h1 className="text-base font-bold text-white sm:text-lg">
-            Theme editor
-          </h1>
+    <div className="min-h-screen bg-[#F1F5F9] text-sm">
+      <main className="flex min-h-screen flex-col overflow-hidden bg-white lg:h-screen lg:min-h-0">
+        {/* Slim dark top bar */}
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-[#16203A] px-5 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <span className="text-sm font-bold tracking-tight text-white">
+              QubeGrid
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-3.5 w-px bg-white/20"
+            />
+            <h1 className="text-xs font-medium text-slate-300">
+              Theme Editor
+            </h1>
+          </div>
+
           <div
             role="group"
             aria-label="Preview viewport mode"
-            className="flex items-center gap-1.5"
+            className="inline-flex items-center gap-1 rounded-lg bg-white/10 p-1"
           >
             <button
               type="button"
@@ -47,9 +58,6 @@ export function ThemeEditor() {
             >
               Desktop
             </button>
-            <span aria-hidden="true" className="text-slate-500">
-              |
-            </span>
             <button
               type="button"
               onClick={() => setPreviewMode("mobile")}

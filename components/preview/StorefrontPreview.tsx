@@ -24,11 +24,9 @@ interface ScopedThemeStyle extends CSSProperties {
 }
 
 /**
- * The preview pane: white surface with the storefront rendered inside an
- * `@container` wrapper. The Desktop|Mobile switch lives in the editor's
- * top bar; `previewMode` only controls the wrapper width here, so all
- * layout inside the storefront reacts to container width, never to the
- * browser viewport.
+ * Preview pane: soft gray canvas with a single thin-scrolled viewport.
+ * The storefront renders as a white card (full-width in Desktop mode,
+ * centered 375px rounded frame in Mobile mode) using `@container` queries.
  */
 export function StorefrontPreview({
   theme,
@@ -64,24 +62,24 @@ export function StorefrontPreview({
   return (
     <section
       aria-label="Live storefront preview"
-      className="flex min-w-0 flex-1 flex-col bg-white p-4"
+      className="thin-scrollbar flex min-h-0 min-w-0 flex-1 items-start justify-center overflow-y-auto bg-[#F1F5F9] p-4 sm:p-6"
     >
-      <div className="flex flex-1 items-start justify-center overflow-y-auto">
-        <div
-          style={scopedStyles}
-          className={`@container w-full overflow-hidden rounded-xl border border-slate-200 bg-white text-[#16203A] shadow-sm transition-[max-width] duration-200 ${
-            previewMode === "mobile" ? "max-w-[375px]" : "max-w-full"
-          }`}
-        >
-          <StoreHeader storeName={displayName} header={theme.header} />
-          <HeroSection storeName={displayName} hero={theme.hero} />
-          <FeaturedProducts products={theme.products} />
-          <StoreFooter
-            storeName={displayName}
-            footer={theme.footer}
-            navItems={theme.header.navItems}
-          />
-        </div>
+      <div
+        style={scopedStyles}
+        className={`@container w-full overflow-hidden bg-white text-base text-[#16203A] transition-[max-width] duration-200 ${
+          previewMode === "mobile"
+            ? "max-w-[375px] rounded-2xl border border-slate-300 shadow-md"
+            : "max-w-full rounded-xl border border-slate-200/80 shadow-sm"
+        }`}
+      >
+        <StoreHeader storeName={displayName} header={theme.header} />
+        <HeroSection storeName={displayName} hero={theme.hero} />
+        <FeaturedProducts products={theme.products} />
+        <StoreFooter
+          storeName={displayName}
+          footer={theme.footer}
+          navItems={theme.header.navItems}
+        />
       </div>
     </section>
   );

@@ -40,7 +40,7 @@ export function TextAreaField({
         placeholder={placeholder}
         maxLength={maxLength}
         aria-describedby={helperText ? helperId : undefined}
-        className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#16203A] shadow-xs transition focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
+        className="w-full resize-y rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#16203A] shadow-2xs transition focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
       />
       {helperText && (
         <p id={helperId} className="mt-1 text-xs text-slate-500">

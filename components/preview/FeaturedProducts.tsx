@@ -30,68 +30,56 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
     <section
       id="products"
       aria-label={heading}
-      className="px-5 py-8 @lg:px-8"
+      className="px-6 py-10 @lg:px-10 @lg:py-12"
     >
-      <div className="mb-5 flex items-center justify-between gap-2">
+      <div className="mb-6 flex items-center justify-between gap-3">
         <h3
-          className="min-w-0 text-xl font-bold break-words text-[#16203A]"
+          className="min-w-0 text-xl font-bold tracking-tight break-words text-[#16203A] @lg:text-2xl"
           style={{ fontFamily: "var(--theme-heading-font)" }}
         >
           {heading}
         </h3>
         <span
-          className="h-1 w-10 shrink-0 rounded-full"
+          className="h-1 w-12 shrink-0 rounded-full"
           style={{ backgroundColor: "var(--theme-primary)" }}
           aria-hidden="true"
         />
       </div>
 
       {selectedProducts.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-600">
           No products selected. Choose products from the{" "}
           <span className="font-semibold text-[#16203A]">Products</span> tab to
           display them here.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 @sm:grid-cols-2 @xl:grid-cols-4">
           {selectedProducts.map((product) => (
             <article
               key={product.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
               <SafeImage
                 src={product.imageUrl}
                 fallbackSrc="/images/gan-charger.svg"
                 alt={product.title}
-                className="h-36 w-full rounded-lg object-cover"
+                className="h-40 w-full rounded-lg bg-slate-50 object-cover"
               />
               <h4
-                className="mt-3 text-sm font-semibold break-words text-[#16203A]"
+                className="mt-4 text-base font-semibold leading-snug break-words text-[#16203A]"
                 style={{ fontFamily: "var(--theme-heading-font)" }}
               >
                 {product.title}
               </h4>
-              {/* Spec label: neutral chip with a primary-colored dot */}
-              <span className="mt-1.5 inline-flex w-fit max-w-full items-center gap-1.5 rounded-md bg-[#F5F7FB] px-2 py-1 text-[11px] font-medium text-slate-600">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: "var(--theme-primary)" }}
-                />
+              <span className="mt-2 inline-flex w-fit max-w-full items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
                 <span className="truncate">{product.spec}</span>
               </span>
-              <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                <span
-                  className="inline-block rounded-md px-2 py-0.5 text-xs font-bold"
-                  style={{
-                    backgroundColor: "var(--theme-secondary)",
-                    color: "var(--theme-secondary-contrast)",
-                  }}
-                >
+              <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+                <span className="text-base font-bold text-[#16203A]">
                   {product.price}
                 </span>
                 <span
-                  className="inline-block rounded-md px-2 py-1 text-[11px] font-semibold"
+                  className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-semibold"
                   style={{
                     backgroundColor: "var(--theme-primary)",
                     color: "var(--theme-primary-contrast)",

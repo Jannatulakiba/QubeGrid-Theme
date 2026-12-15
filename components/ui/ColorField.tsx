@@ -62,7 +62,7 @@ export function ColorField({
             setDraft(null);
             onChange(normalizeHexColor(e.target.value, fallback));
           }}
-          className="h-10 w-11 shrink-0 cursor-pointer rounded-lg border border-slate-300 bg-white p-1 shadow-xs focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
+          className="h-11 w-12 shrink-0 cursor-pointer rounded-lg border border-slate-200 bg-white p-1 shadow-2xs focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
         />
         <input
           id={inputId}
@@ -73,10 +73,10 @@ export function ColorField({
           placeholder={fallback}
           maxLength={7}
           aria-invalid={isInvalid}
-          className={`w-full rounded-lg border bg-white px-3 py-2 font-mono text-sm text-[#16203A] uppercase shadow-xs transition focus:ring-2 focus:outline-none ${
+          className={`h-11 w-full rounded-lg border bg-white px-3.5 font-mono text-sm text-[#16203A] uppercase shadow-2xs transition focus:ring-2 focus:outline-none ${
             isInvalid
               ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-              : "border-slate-300 focus:border-[#2743D6] focus:ring-[#2743D6]/20"
+              : "border-slate-200 focus:border-[#2743D6] focus:ring-[#2743D6]/20"
           }`}
         />
       </div>

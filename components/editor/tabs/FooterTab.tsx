@@ -16,8 +16,8 @@ interface FooterTabProps {
 export function FooterTab({ footer, onChange }: FooterTabProps) {
   return (
     <div className="space-y-6">
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           About
         </h2>
         <TextAreaField
@@ -31,8 +31,8 @@ export function FooterTab({ footer, onChange }: FooterTabProps) {
         />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4 border-t border-slate-100 pt-5">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Social media links
         </h2>
         <LinkListEditor
@@ -46,8 +46,8 @@ export function FooterTab({ footer, onChange }: FooterTabProps) {
         />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4 border-t border-slate-100 pt-5">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Legal
         </h2>
         <TextField

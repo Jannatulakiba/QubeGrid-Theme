@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { FooterTab } from "@/components/editor/tabs/FooterTab";
 import { GeneralTab } from "@/components/editor/tabs/GeneralTab";
 import { HeaderTab } from "@/components/editor/tabs/HeaderTab";
@@ -8,21 +8,13 @@ import { HeroTab } from "@/components/editor/tabs/HeroTab";
 import { ProductsTab } from "@/components/editor/tabs/ProductsTab";
 import type { EditorTab, ThemeConfig } from "@/types/theme";
 
-// Tabs as plain text links, split into the two rows from the wireframe:
-//   General • Header • Hero
-//   Featured Products • Footer
-const TAB_ROWS: EditorTab[][] = [
-  ["general", "header", "hero"],
-  ["products", "footer"],
+const TABS: { id: EditorTab; label: string }[] = [
+  { id: "general", label: "General" },
+  { id: "header", label: "Header" },
+  { id: "hero", label: "Hero" },
+  { id: "products", label: "Products" },
+  { id: "footer", label: "Footer" },
 ];
-
-const TAB_LABELS: Record<EditorTab, string> = {
-  general: "General",
-  header: "Header",
-  hero: "Hero",
-  products: "Featured Products",
-  footer: "Footer",
-};
 
 interface CustomizationPanelProps {
   theme: ThemeConfig;
@@ -43,19 +35,17 @@ export function CustomizationPanel({
   onUpdateField,
   onReset,
 }: CustomizationPanelProps) {
-  // Two-step inline confirmation instead of window.confirm (which blocks the
-  // thread and cannot be styled).
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   return (
-    <aside className="flex w-full min-h-0 flex-col border-b border-slate-200 bg-white lg:w-[380px] lg:shrink-0 lg:border-r lg:border-b-0">
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
-        <h2 className="text-lg font-bold text-[#16203A]">
+    <aside className="flex min-h-0 w-full flex-col border-b border-slate-200 bg-white lg:w-[390px] lg:shrink-0 lg:border-r lg:border-b-0">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+        <h2 className="text-sm font-semibold text-[#16203A]">
           Customization panel
         </h2>
         <div aria-live="polite">
           {confirmingReset ? (
-            <div className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2 py-1.5">
+            <div className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2 py-1">
               <span className="text-xs font-medium text-amber-900">
                 Reset all?
               </span>
@@ -65,14 +55,14 @@ export function CustomizationPanel({
                   onReset();
                   setConfirmingReset(false);
                 }}
-                className="rounded-md bg-rose-600 px-2 py-1 text-xs font-semibold text-white transition hover:bg-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+                className="rounded-md bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
               >
                 Reset
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmingReset(false)}
-                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
+                className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
               >
                 Cancel
               </button>
@@ -81,7 +71,7 @@ export function CustomizationPanel({
             <button
               type="button"
               onClick={() => setConfirmingReset(true)}
-              className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-400 hover:text-[#16203A] focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-[#16203A] focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
             >
               Reset
             </button>
@@ -89,44 +79,34 @@ export function CustomizationPanel({
         </div>
       </div>
 
-      <nav
-        aria-label="Theme customization sections"
-        className="shrink-0 border-b border-slate-100 px-5 py-3"
-      >
-        {TAB_ROWS.map((row) => (
-          <div
-            key={row.join("-")}
-            className="flex flex-wrap items-center gap-x-1 text-sm"
-          >
-            {row.map((tab, index) => {
-              const isActive = tab === activeTab;
-              return (
-                <Fragment key={tab}>
-                  {index > 0 && (
-                    <span aria-hidden="true" className="text-slate-300">
-                      •
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => onTabChange(tab)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`rounded px-1.5 py-1 transition-colors focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none ${
-                      isActive
-                        ? "font-semibold text-[#2743D6] underline underline-offset-4"
-                        : "font-medium text-slate-600 hover:text-[#16203A]"
-                    }`}
-                  >
-                    {TAB_LABELS[tab]}
-                  </button>
-                </Fragment>
-              );
-            })}
-          </div>
-        ))}
-      </nav>
+      {/* Single-row segmented pill tabs with horizontal scroll on narrow screens */}
+      <div className="shrink-0 border-b border-slate-200 bg-white px-4 py-3">
+        <nav
+          aria-label="Theme customization sections"
+          className="thin-scrollbar flex flex-nowrap gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1"
+        >
+          {TABS.map((tab) => {
+            const isActive = tab.id === activeTab;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onTabChange(tab.id)}
+                aria-current={isActive ? "page" : undefined}
+                className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none ${
+                  isActive
+                    ? "bg-[#2743D6] text-white shadow-xs"
+                    : "text-slate-600 hover:bg-white/70 hover:text-[#16203A]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-5">
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-6">
         {activeTab === "general" && (
           <GeneralTab
             general={theme.general}

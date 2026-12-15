@@ -41,7 +41,7 @@ export function NumberField({
           onClick={() => handleStep(-1)}
           disabled={value <= min}
           aria-label={`Decrease ${label}`}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
         >
           -
         </button>
@@ -60,14 +60,14 @@ export function NumberField({
             onChange(Math.min(Math.max(parsed, min), max));
           }}
           aria-describedby={helperText ? helperId : undefined}
-          className="w-20 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-center text-sm font-medium text-[#16203A] shadow-xs focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
+          className="h-11 w-20 rounded-lg border border-slate-200 bg-white px-3 text-center text-sm font-medium text-[#16203A] shadow-2xs focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
         />
         <button
           type="button"
           onClick={() => handleStep(1)}
           disabled={value >= max}
           aria-label={`Increase ${label}`}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
         >
           +
         </button>

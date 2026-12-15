@@ -25,8 +25,8 @@ export function ProductsTab({ products, onChange }: ProductsTabProps) {
 
   return (
     <div className="space-y-6">
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Visibility
         </h2>
         <ToggleSwitch
@@ -37,8 +37,8 @@ export function ProductsTab({ products, onChange }: ProductsTabProps) {
         />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4 border-t border-slate-100 pt-5">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Section heading
         </h2>
         <TextField
@@ -58,9 +58,9 @@ export function ProductsTab({ products, onChange }: ProductsTabProps) {
         />
       </section>
 
-      <section className="space-y-3">
+      <section className="space-y-4 border-t border-slate-100 pt-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
             Select products
           </h2>
           <span className="text-xs text-slate-500">

@@ -38,7 +38,7 @@ export function SelectField<T extends string>({
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
         aria-describedby={helperText ? helperId : undefined}
-        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#16203A] shadow-xs transition focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
+        className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[#16203A] shadow-2xs transition focus:border-[#2743D6] focus:ring-2 focus:ring-[#2743D6]/20 focus:outline-none"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

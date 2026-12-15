@@ -17,27 +17,27 @@ export function StoreFooter({ storeName, footer, navItems }: StoreFooterProps) {
   const hasCopyright = footer.copyright.trim().length > 0;
 
   return (
-    <footer className="border-t border-slate-200 bg-white px-5 py-8 text-xs text-slate-600 @lg:px-8">
-      {/* Three columns on wide containers, stacked on mobile */}
-      <div className="grid grid-cols-1 gap-6 @md:grid-cols-3">
+    <footer className="border-t border-slate-200 bg-slate-50/60 px-6 py-10 text-sm text-slate-600 @lg:px-10">
+      {/* Three tidy columns on wide containers, stacked on mobile */}
+      <div className="grid grid-cols-1 gap-8 @md:grid-cols-3">
         <div className="min-w-0">
           <p
-            className="text-sm font-semibold break-words text-[#16203A]"
+            className="text-base font-semibold break-words text-[#16203A]"
             style={{ fontFamily: "var(--theme-heading-font)" }}
           >
             {storeName}
           </p>
           {hasDescription && (
-            <p className="mt-1.5 leading-relaxed break-words">
+            <p className="mt-2 leading-relaxed break-words text-slate-600">
               {footer.description}
             </p>
           )}
         </div>
 
-        {navItems.length > 0 && (
-          <nav aria-label="Footer navigation" className="min-w-0">
-            <h4 className={COLUMN_HEADING_CLASS}>Shop</h4>
-            <ul className="mt-2 space-y-1.5">
+        <nav aria-label="Footer navigation" className="min-w-0">
+          <h4 className={COLUMN_HEADING_CLASS}>Shop</h4>
+          {navItems.length > 0 ? (
+            <ul className="mt-3 space-y-2">
               {navItems.map((item) => {
                 const safeHref = sanitizeLinkUrl(item.url);
                 return (
@@ -46,7 +46,7 @@ export function StoreFooter({ storeName, footer, navItems }: StoreFooterProps) {
                       href={safeHref}
                       title={`Preview link: ${safeHref}`}
                       onClick={(e) => e.preventDefault()}
-                      className="inline-block max-w-full break-words transition-colors hover:text-[#16203A] focus-visible:underline focus-visible:outline-none"
+                      className="inline-block max-w-full break-words text-slate-600 transition-colors hover:text-[#16203A] focus-visible:underline focus-visible:outline-none"
                     >
                       {item.label.trim() || "Untitled"}
                     </a>
@@ -54,13 +54,15 @@ export function StoreFooter({ storeName, footer, navItems }: StoreFooterProps) {
                 );
               })}
             </ul>
-          </nav>
-        )}
+          ) : (
+            <p className="mt-3 text-xs text-slate-500">No links configured.</p>
+          )}
+        </nav>
 
-        {footer.socialLinks.length > 0 && (
-          <nav aria-label="Social media links" className="min-w-0">
-            <h4 className={COLUMN_HEADING_CLASS}>Follow</h4>
-            <div className="mt-2 flex flex-wrap gap-2">
+        <nav aria-label="Social media links" className="min-w-0">
+          <h4 className={COLUMN_HEADING_CLASS}>Follow</h4>
+          {footer.socialLinks.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
               {footer.socialLinks.map((link) => {
                 const safeHref = sanitizeLinkUrl(link.url);
                 return (
@@ -69,19 +71,21 @@ export function StoreFooter({ storeName, footer, navItems }: StoreFooterProps) {
                     href={safeHref}
                     title={`Preview link: ${safeHref}`}
                     onClick={(e) => e.preventDefault()}
-                    className="max-w-full truncate rounded-md border border-slate-200 bg-[#F5F7FB] px-2.5 py-1 font-medium break-words text-[#16203A] transition-colors hover:border-slate-300 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
+                    className="max-w-full truncate rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium break-words text-[#16203A] shadow-2xs transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
                   >
                     {link.label.trim() || "Social"}
                   </a>
                 );
               })}
             </div>
-          </nav>
-        )}
+          ) : (
+            <p className="mt-3 text-xs text-slate-500">No social links.</p>
+          )}
+        </nav>
       </div>
 
       {hasCopyright && (
-        <p className="mt-6 border-t border-slate-100 pt-3 break-words text-slate-500">
+        <p className="mt-8 border-t border-slate-200/80 pt-4 text-xs break-words text-slate-500">
           {footer.copyright}
         </p>
       )}

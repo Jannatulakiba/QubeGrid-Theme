@@ -14,8 +14,8 @@ interface HeroTabProps {
 export function HeroTab({ hero, onChange }: HeroTabProps) {
   return (
     <div className="space-y-6">
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Visibility
         </h2>
         <ToggleSwitch
@@ -26,8 +26,8 @@ export function HeroTab({ hero, onChange }: HeroTabProps) {
         />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4 border-t border-slate-100 pt-5">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Content
         </h2>
         <TextField
@@ -57,8 +57,8 @@ export function HeroTab({ hero, onChange }: HeroTabProps) {
         />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      <section className="space-y-4 border-t border-slate-100 pt-5">
+        <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Call to action
         </h2>
         <TextField
