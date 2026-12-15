@@ -12,7 +12,6 @@ import type { PreviewMode, ThemeConfig } from "@/types/theme";
 interface StorefrontPreviewProps {
   theme: ThemeConfig;
   previewMode: PreviewMode;
-  onPreviewModeChange: (mode: PreviewMode) => void;
 }
 
 interface ScopedThemeStyle extends CSSProperties {
@@ -24,10 +23,16 @@ interface ScopedThemeStyle extends CSSProperties {
   "--theme-body-font": string;
 }
 
+/**
+ * The preview pane: white surface with the storefront rendered inside an
+ * `@container` wrapper. The Desktop|Mobile switch lives in the editor's
+ * top bar; `previewMode` only controls the wrapper width here, so all
+ * layout inside the storefront reacts to container width, never to the
+ * browser viewport.
+ */
 export function StorefrontPreview({
   theme,
   previewMode,
-  onPreviewModeChange,
 }: StorefrontPreviewProps) {
   const fontConfig =
     FONT_OPTIONS[theme.general.font] ??
@@ -42,6 +47,8 @@ export function StorefrontPreview({
     DEFAULT_THEME.general.secondaryColor,
   );
 
+  // Scoped CSS variables: set on the storefront wrapper ONLY — never on the
+  // editor UI, so user theme colors cannot restyle the controls.
   const scopedStyles: ScopedThemeStyle = {
     "--theme-primary": primaryColor,
     "--theme-secondary": secondaryColor,
@@ -57,39 +64,12 @@ export function StorefrontPreview({
   return (
     <section
       aria-label="Live storefront preview"
-      className="flex min-w-0 flex-1 flex-col bg-[#E8ECF4] p-4"
+      className="flex min-w-0 flex-1 flex-col bg-white p-4"
     >
-      <div className="mb-4 flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-600">
-          Live Storefront Preview
-        </span>
-        <div
-          role="group"
-          aria-label="Preview viewport mode"
-          className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 shadow-xs"
-        >
-          {(["desktop", "mobile"] as const).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => onPreviewModeChange(mode)}
-              aria-pressed={previewMode === mode}
-              className={`rounded-md px-3 py-1 text-xs font-medium capitalize transition-colors focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none ${
-                previewMode === mode
-                  ? "bg-[#16203A] text-white"
-                  : "text-slate-600 hover:text-[#16203A]"
-              }`}
-            >
-              {mode}
-            </button>
-          ))}
-        </div>
-      </div>
-
       <div className="flex flex-1 items-start justify-center overflow-y-auto">
         <div
           style={scopedStyles}
-          className={`@container w-full overflow-hidden rounded-xl border border-slate-200 bg-[#F5F7FB] text-[#16203A] shadow-lg transition-[max-width] duration-200 ${
+          className={`@container w-full overflow-hidden rounded-xl border border-slate-200 bg-white text-[#16203A] shadow-sm transition-[max-width] duration-200 ${
             previewMode === "mobile" ? "max-w-[375px]" : "max-w-full"
           }`}
         >

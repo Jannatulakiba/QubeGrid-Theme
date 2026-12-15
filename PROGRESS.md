@@ -59,3 +59,23 @@
   - Not implemented (optional, deliberately): undo/redo, drag-and-drop, image upload.
 - **Remaining work:** README from `README_TEMPLATE.md`, deployment + T19 (needs approval), commit/push (needs approval).
 - **AI assistance:** Antigravity/OpenCode used for implementation; every reported check was executed and its output recorded above.
+
+## Phase 4 — Wireframe alignment (Completed)
+- **Source:** `qubegrid-guide/wireframe.png` (the attached `qubegrid-guide/skills/` folder is empty; the wireframe PNG is the only image spec in the repo).
+- **Changes matched to the wireframe:**
+  - `ThemeEditor.tsx`: full-width dark top bar ("Theme editor" + `Desktop | Mobile` switch moved out of the preview pane); whole editor is a rounded card on a light-gray page (`lg:p-4`, `lg:h-[calc(100vh-2rem)]`), full-bleed with page scroll on mobile.
+  - `CustomizationPanel.tsx`: heading is now "Customization panel" (+ Reset); tabs are plain bullet-separated text in the wireframe's two rows — `General • Header • Hero` / `Featured Products • Footer` (tab label "Products" renamed to "Featured Products"); active tab = blue underline.
+  - `GeneralTab.tsx` + `ColorField.tsx`: labels renamed to wireframe wording — "Store name", "Font selection"; primary+secondary now sit side by side under one `fieldset/legend` label "Primary / secondary color" (inputs keep sr-only labels for screen readers; `ColorField` gained `hideLabel`).
+  - `StorefrontPreview.tsx`: white pane (was gray), toolbar row removed (toggle lives in top bar), storefront card border+shadow-sm (was heavy shadow), `previewMode` now only drives the 375px wrapper width.
+  - `HeroSection.tsx`: restyled to the wireframe — inset rounded box with a soft `color-mix` secondary tint (light for any user color, so dark heading text keeps contrast), heading/sub/button left-aligned, background image in its own column hidden below `@lg` (stacked text-only hero on mobile, container queries only).
+- **Kept deliberately (wireframe is a simplification):** PortKit palette (wireframe green/Meadow Goods is generic mock content), product cards with images/spec labels/price/View, three-column footer, announcement bar, logo in header, hex inputs next to swatches.
+- **Checks run & actual results (after this phase):**
+  - `npm run lint`: 0 errors, 1 known warning (`no-img-element`).
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: exit 0.
+  - Logic suite: **21/21 pass** (unchanged code paths).
+  - Browser E2E (fresh `next start`, headless Chrome): **20/20 pass** with updated selectors for the new labels — one intermediate run against a stale orphaned server failed 19/20 and was discarded; a clean server was then started and passed.
+  - Layout measured in-browser at 1440×900: page overflow 0, wrapper overflow 0, grid inside card bounds; desktop + mobile screenshots visually checked against the wireframe.
+- **Incident noted:** an orphaned `next-server` child survived killing the `npx` wrapper (port 3001 EADDRINUSE) — later servers were stopped by PID; the pre-existing server on port 3000 was never touched.
+- **Remaining work:** README, deployment + T19, commit/push — all need approval.
+- **AI assistance:** wireframe interpretation and edits produced with AI assistance; all checks executed and outputs recorded above.

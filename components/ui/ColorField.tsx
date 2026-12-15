@@ -5,6 +5,8 @@ import { isValidHexColor, normalizeHexColor } from "@/lib/theme-utils";
 
 interface ColorFieldProps {
   label: string;
+  /** Keep the label for screen readers but hide it visually (grouped fields). */
+  hideLabel?: boolean;
   value: string;
   fallback: string;
   onChange: (value: string) => void;
@@ -13,6 +15,7 @@ interface ColorFieldProps {
 
 export function ColorField({
   label,
+  hideLabel = false,
   value,
   fallback,
   onChange,
@@ -42,7 +45,11 @@ export function ColorField({
     <div>
       <label
         htmlFor={inputId}
-        className="mb-1.5 block text-sm font-medium text-[#16203A]"
+        className={
+          hideLabel
+            ? "sr-only"
+            : "mb-1.5 block text-sm font-medium text-[#16203A]"
+        }
       >
         {label}
       </label>
