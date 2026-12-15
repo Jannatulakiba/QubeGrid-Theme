@@ -49,12 +49,12 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
           {storeName} Essentials
         </span>
         <h2
-          className="mt-4 max-w-xl text-2xl font-bold tracking-tight @lg:text-4xl"
+          className="mt-4 max-w-xl text-2xl font-bold tracking-tight break-words @lg:text-4xl"
           style={{ fontFamily: "var(--theme-heading-font)" }}
         >
           {heading}
         </h2>
-        <p className="mt-3 max-w-lg text-sm text-slate-200 @lg:text-base">
+        <p className="mt-3 max-w-lg text-sm break-words text-slate-200 @lg:text-base">
           {subheading}
         </p>
         <div className="mt-6">
@@ -62,7 +62,7 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
             href={safeButtonHref}
             title={`Preview link: ${safeButtonHref}`}
             onClick={(e) => e.preventDefault()}
-            className="inline-flex items-center rounded-lg px-4 py-2.5 text-sm font-semibold shadow-xs transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="inline-flex max-w-full items-center rounded-lg px-4 py-2.5 text-sm font-semibold break-words shadow-xs transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             style={{
               backgroundColor: "var(--theme-primary)",
               color: "var(--theme-primary-contrast)",

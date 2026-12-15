@@ -54,6 +54,20 @@ export function LinkListEditor({
     onChange(items.filter((item) => item.id !== id));
   };
 
+  // Swap an item with its neighbour so nav/social order can be changed
+  // without drag-and-drop (keeps the controls keyboard accessible).
+  const handleMove = (index: number, delta: -1 | 1) => {
+    const target = index + delta;
+    if (target < 0 || target >= items.length) {
+      return;
+    }
+    const next = [...items];
+    const moved = next[index];
+    next[index] = next[target];
+    next[target] = moved;
+    onChange(next);
+  };
+
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
@@ -82,18 +96,60 @@ export function LinkListEditor({
                 key={item.id}
                 className="rounded-lg border border-slate-200 bg-[#F5F7FB] p-3"
               >
-                <div className="mb-2 flex items-center justify-between">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-slate-600">
                     {itemLabel} {index + 1}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => handleRemove(item.id)}
-                    aria-label={`Remove ${item.label || `${itemLabel} ${index + 1}`}`}
-                    className="rounded px-1.5 py-0.5 text-xs font-medium text-rose-600 transition hover:bg-rose-50 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
-                  >
-                    Remove
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => handleMove(index, -1)}
+                      disabled={index === 0}
+                      aria-label={`Move ${item.label || `${itemLabel} ${index + 1}`} up`}
+                      className="rounded border border-slate-200 bg-white p-1 text-slate-500 transition hover:text-[#16203A] focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 12 12"
+                        className="h-3 w-3"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M3 7.5 6 4.5l3 3" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleMove(index, 1)}
+                      disabled={index === items.length - 1}
+                      aria-label={`Move ${item.label || `${itemLabel} ${index + 1}`} down`}
+                      className="rounded border border-slate-200 bg-white p-1 text-slate-500 transition hover:text-[#16203A] focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 12 12"
+                        className="h-3 w-3"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M3 4.5 6 7.5l3-3" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleRemove(item.id)}
+                      aria-label={`Remove ${item.label || `${itemLabel} ${index + 1}`}`}
+                      className="rounded border border-slate-200 bg-white px-1.5 py-1 text-xs font-medium text-rose-600 transition hover:bg-rose-50 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
@@ -108,6 +164,7 @@ export function LinkListEditor({
                       id={`${item.id}-label`}
                       type="text"
                       value={item.label}
+                      maxLength={40}
                       onChange={(e) =>
                         handleUpdate(item.id, "label", e.target.value)
                       }
@@ -126,6 +183,7 @@ export function LinkListEditor({
                       id={`${item.id}-url`}
                       type="text"
                       value={item.url}
+                      maxLength={300}
                       onChange={(e) =>
                         handleUpdate(item.id, "url", e.target.value)
                       }
@@ -139,8 +197,8 @@ export function LinkListEditor({
                     />
                     {urlInvalid && (
                       <p className="mt-1 text-[11px] text-rose-600">
-                        Use http(s)://, /path, or #anchor. Preview will fall
-                        back to #.
+                        Use http(s)://, mailto:, /path, or #anchor. Preview
+                        will fall back to #.
                       </p>
                     )}
                   </div>

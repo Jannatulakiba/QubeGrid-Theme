@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { FooterTab } from "@/components/editor/tabs/FooterTab";
 import { GeneralTab } from "@/components/editor/tabs/GeneralTab";
 import { HeaderTab } from "@/components/editor/tabs/HeaderTab";
@@ -24,6 +25,7 @@ interface CustomizationPanelProps {
     key: K,
     value: ThemeConfig[S][K],
   ) => void;
+  onReset: () => void;
 }
 
 export function CustomizationPanel({
@@ -31,22 +33,63 @@ export function CustomizationPanel({
   activeTab,
   onTabChange,
   onUpdateField,
+  onReset,
 }: CustomizationPanelProps) {
+  // Two-step inline confirmation instead of window.confirm (which blocks the
+  // thread and cannot be styled).
+  const [confirmingReset, setConfirmingReset] = useState(false);
+
   return (
     <aside className="flex w-full flex-col border-b border-slate-200 bg-white lg:w-[380px] lg:shrink-0 lg:border-r lg:border-b-0">
       <div className="border-b border-slate-200 px-5 py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-wider text-[#2743D6] uppercase">
               QubeGrid Editor
             </p>
-            <h1 className="text-lg font-bold text-[#16203A]">
-              Theme Customizer
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-lg font-bold text-[#16203A]">
+                Theme Customizer
+              </h1>
+              <span className="rounded-full bg-[#FFC933] px-2 py-0.5 text-[10px] font-semibold text-[#16203A]">
+                Live
+              </span>
+            </div>
           </div>
-          <span className="rounded-full bg-[#FFC933] px-2.5 py-0.5 text-xs font-semibold text-[#16203A]">
-            Live
-          </span>
+          <div aria-live="polite">
+            {confirmingReset ? (
+              <div className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2 py-1.5">
+                <span className="text-xs font-medium text-amber-900">
+                  Reset all?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onReset();
+                    setConfirmingReset(false);
+                  }}
+                  className="rounded-md bg-rose-600 px-2 py-1 text-xs font-semibold text-white transition hover:bg-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingReset(false)}
+                  className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmingReset(true)}
+                className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-400 hover:text-[#16203A] focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none"
+              >
+                Reset
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

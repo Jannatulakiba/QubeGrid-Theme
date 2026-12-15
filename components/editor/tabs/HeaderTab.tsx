@@ -1,9 +1,8 @@
 "use client";
 
 import { LinkListEditor } from "@/components/ui/LinkListEditor";
-import { TextField } from "@/components/ui/TextField";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
-import { isSafeImageUrl } from "@/lib/theme-utils";
+import { UrlField } from "@/components/ui/UrlField";
 import type { HeaderConfig } from "@/types/theme";
 
 interface HeaderTabProps {
@@ -15,45 +14,52 @@ interface HeaderTabProps {
 }
 
 export function HeaderTab({ header, onChange }: HeaderTabProps) {
-  const logoInvalid =
-    header.logoUrl.trim().length > 0 && !isSafeImageUrl(header.logoUrl);
-
   return (
-    <div className="space-y-5">
-      <TextField
-        label="Logo URL"
-        type="url"
-        value={header.logoUrl}
-        onChange={(value) => onChange("logoUrl", value)}
-        placeholder="/images/portkit-logo.svg or https://..."
-        error={
-          logoInvalid
-            ? "Use an https://, http://, or /path image URL. Preview uses fallback."
-            : undefined
-        }
-        helperText={
-          !logoInvalid
-            ? "Broken or empty URLs fall back to the default PortKit mark."
-            : undefined
-        }
-      />
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Branding
+        </h2>
+        <UrlField
+          label="Logo URL"
+          kind="image"
+          value={header.logoUrl}
+          onChange={(value) => onChange("logoUrl", value)}
+          placeholder="/images/portkit-logo.svg or https://..."
+          helperText="Broken or empty URLs fall back to the default PortKit mark."
+        />
+      </section>
 
-      <ToggleSwitch
-        label="Announcement Bar"
-        description="Show promotional shipping banner above the header."
-        checked={header.showAnnouncement}
-        onChange={(checked) => onChange("showAnnouncement", checked)}
-      />
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Announcement
+        </h2>
+        <ToggleSwitch
+          label="Show Announcement Bar"
+          description="Promotional banner above the header, using the primary color."
+          checked={header.showAnnouncement}
+          onChange={(checked) => onChange("showAnnouncement", checked)}
+        />
+      </section>
 
-      <LinkListEditor
-        title="Navigation Menu"
-        itemLabel="Link"
-        addButtonLabel="Add Link"
-        items={header.navItems}
-        onChange={(items) => onChange("navItems", items)}
-        defaultNewItem={{ label: "New Link", url: "#products" }}
-        idPrefix="nav"
-      />
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Navigation menu
+        </h2>
+        <p className="text-xs text-slate-500">
+          Order here matches the preview. Use the arrows to reorder, including
+          the collapsed mobile menu.
+        </p>
+        <LinkListEditor
+          title="Menu Items"
+          itemLabel="Link"
+          addButtonLabel="Add Link"
+          items={header.navItems}
+          onChange={(items) => onChange("navItems", items)}
+          defaultNewItem={{ label: "New Link", url: "#products" }}
+          idPrefix="nav"
+        />
+      </section>
     </div>
   );
 }

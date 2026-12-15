@@ -41,7 +41,7 @@ export function NumberField({
           onClick={() => handleStep(-1)}
           disabled={value <= min}
           aria-label={`Decrease ${label}`}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
         >
           -
         </button>
@@ -67,7 +67,7 @@ export function NumberField({
           onClick={() => handleStep(1)}
           disabled={value >= max}
           aria-label={`Increase ${label}`}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-semibold text-[#16203A] transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2743D6] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
         >
           +
         </button>

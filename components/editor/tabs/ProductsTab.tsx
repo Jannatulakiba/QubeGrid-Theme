@@ -24,39 +24,53 @@ export function ProductsTab({ products, onChange }: ProductsTabProps) {
   };
 
   return (
-    <div className="space-y-5">
-      <ToggleSwitch
-        label="Show Featured Products"
-        description="Toggle the product grid visibility in the storefront preview."
-        checked={products.enabled}
-        onChange={(checked) => onChange("enabled", checked)}
-      />
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Visibility
+        </h2>
+        <ToggleSwitch
+          label="Show Featured Products"
+          description="Toggle the product grid visibility in the storefront preview."
+          checked={products.enabled}
+          onChange={(checked) => onChange("enabled", checked)}
+        />
+      </section>
 
-      <TextField
-        label="Section Heading"
-        value={products.heading}
-        onChange={(value) => onChange("heading", value)}
-        placeholder="Featured Gear"
-      />
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Section heading
+        </h2>
+        <TextField
+          label="Heading"
+          value={products.heading}
+          onChange={(value) => onChange("heading", value)}
+          placeholder="Featured Gear"
+          maxLength={80}
+        />
+        <NumberField
+          label="Number of Products"
+          value={products.count}
+          min={1}
+          max={MOCK_PRODUCTS.length}
+          onChange={(value) => onChange("count", value)}
+          helperText={`Showing up to ${products.count} of ${products.selectedIds.length} selected products (max ${MOCK_PRODUCTS.length}).`}
+        />
+      </section>
 
-      <NumberField
-        label="Number of Products"
-        value={products.count}
-        min={1}
-        max={MOCK_PRODUCTS.length}
-        onChange={(value) => onChange("count", value)}
-        helperText={`Showing up to ${products.count} of ${products.selectedIds.length} selected products.`}
-      />
-
-      <div>
-        <div className="mb-2 flex items-center justify-between">
-          <span className="text-sm font-medium text-[#16203A]">
-            Select Products
-          </span>
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Select products
+          </h2>
           <span className="text-xs text-slate-500">
             {products.selectedIds.length} / {MOCK_PRODUCTS.length} selected
           </span>
         </div>
+        <p className="text-xs text-slate-500">
+          Products appear in the order selected. Deselecting all shows an empty
+          state in the preview.
+        </p>
 
         <div className="space-y-2">
           {MOCK_PRODUCTS.map((product) => {
@@ -74,7 +88,7 @@ export function ProductsTab({ products, onChange }: ProductsTabProps) {
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => toggleProduct(product.id)}
-                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#2743D6] focus:ring-[#2743D6]"
+                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#2743D6] focus:ring-2 focus:ring-[#2743D6] focus:outline-none"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
@@ -93,7 +107,7 @@ export function ProductsTab({ products, onChange }: ProductsTabProps) {
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

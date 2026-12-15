@@ -34,13 +34,13 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
     >
       <div className="mb-5 flex items-center justify-between gap-2">
         <h3
-          className="text-xl font-bold text-[#16203A]"
+          className="min-w-0 text-xl font-bold break-words text-[#16203A]"
           style={{ fontFamily: "var(--theme-heading-font)" }}
         >
           {heading}
         </h3>
         <span
-          className="h-1 w-10 rounded-full"
+          className="h-1 w-10 shrink-0 rounded-full"
           style={{ backgroundColor: "var(--theme-primary)" }}
           aria-hidden="true"
         />
@@ -57,7 +57,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
           {selectedProducts.map((product) => (
             <article
               key={product.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-2xs"
+              className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
               <SafeImage
                 src={product.imageUrl}
@@ -66,13 +66,21 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
                 className="h-36 w-full rounded-lg object-cover"
               />
               <h4
-                className="mt-3 text-sm font-semibold text-[#16203A]"
+                className="mt-3 text-sm font-semibold break-words text-[#16203A]"
                 style={{ fontFamily: "var(--theme-heading-font)" }}
               >
                 {product.title}
               </h4>
-              <p className="mt-0.5 text-xs text-slate-500">{product.spec}</p>
-              <div className="mt-auto flex items-center justify-between pt-3">
+              {/* Spec label: neutral chip with a primary-colored dot */}
+              <span className="mt-1.5 inline-flex w-fit max-w-full items-center gap-1.5 rounded-md bg-[#F5F7FB] px-2 py-1 text-[11px] font-medium text-slate-600">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: "var(--theme-primary)" }}
+                />
+                <span className="truncate">{product.spec}</span>
+              </span>
+              <div className="mt-auto flex items-center justify-between gap-2 pt-3">
                 <span
                   className="inline-block rounded-md px-2 py-0.5 text-xs font-bold"
                   style={{
@@ -83,8 +91,11 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
                   {product.price}
                 </span>
                 <span
-                  className="text-xs font-semibold"
-                  style={{ color: "var(--theme-primary)" }}
+                  className="inline-block rounded-md px-2 py-1 text-[11px] font-semibold"
+                  style={{
+                    backgroundColor: "var(--theme-primary)",
+                    color: "var(--theme-primary-contrast)",
+                  }}
                 >
                   View
                 </span>

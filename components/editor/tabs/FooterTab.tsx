@@ -15,31 +15,50 @@ interface FooterTabProps {
 
 export function FooterTab({ footer, onChange }: FooterTabProps) {
   return (
-    <div className="space-y-5">
-      <TextAreaField
-        label="Store Description"
-        value={footer.description}
-        onChange={(value) => onChange("description", value)}
-        placeholder="Brief description shown in the storefront footer"
-        rows={3}
-      />
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          About
+        </h2>
+        <TextAreaField
+          label="Store Description"
+          value={footer.description}
+          onChange={(value) => onChange("description", value)}
+          placeholder="Brief description shown in the storefront footer"
+          rows={3}
+          maxLength={300}
+          helperText="Leave empty to hide this paragraph."
+        />
+      </section>
 
-      <LinkListEditor
-        title="Social Media Links"
-        itemLabel="Social Link"
-        addButtonLabel="Add Social"
-        items={footer.socialLinks}
-        onChange={(items) => onChange("socialLinks", items)}
-        defaultNewItem={{ label: "Instagram", url: "https://instagram.com" }}
-        idPrefix="social"
-      />
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Social media links
+        </h2>
+        <LinkListEditor
+          title="Links"
+          itemLabel="Social Link"
+          addButtonLabel="Add Social"
+          items={footer.socialLinks}
+          onChange={(items) => onChange("socialLinks", items)}
+          defaultNewItem={{ label: "Instagram", url: "https://instagram.com" }}
+          idPrefix="social"
+        />
+      </section>
 
-      <TextField
-        label="Copyright Text"
-        value={footer.copyright}
-        onChange={(value) => onChange("copyright", value)}
-        placeholder="© 2026 PortKit Hardware Co. All rights reserved."
-      />
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Legal
+        </h2>
+        <TextField
+          label="Copyright Text"
+          value={footer.copyright}
+          onChange={(value) => onChange("copyright", value)}
+          placeholder="© 2026 PortKit Hardware Co. All rights reserved."
+          maxLength={140}
+          helperText="Leave empty to hide the copyright line."
+        />
+      </section>
     </div>
   );
 }

@@ -8,6 +8,7 @@ interface ColorFieldProps {
   value: string;
   fallback: string;
   onChange: (value: string) => void;
+  helperText?: string;
 }
 
 export function ColorField({
@@ -15,6 +16,7 @@ export function ColorField({
   value,
   fallback,
   onChange,
+  helperText,
 }: ColorFieldProps) {
   const inputId = useId();
   const [draft, setDraft] = useState<string | null>(null);
@@ -71,11 +73,13 @@ export function ColorField({
           }`}
         />
       </div>
-      {isInvalid && (
+      {isInvalid ? (
         <p className="mt-1 text-xs text-rose-600">
           Enter a valid 3 or 6-digit hex color (e.g. {fallback}).
         </p>
-      )}
+      ) : helperText ? (
+        <p className="mt-1 text-xs text-slate-500">{helperText}</p>
+      ) : null}
     </div>
   );
 }

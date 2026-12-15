@@ -57,7 +57,7 @@ export function StorefrontPreview({
   return (
     <section
       aria-label="Live storefront preview"
-      className="flex min-w-0 flex-1 flex-col bg-[#E8ECF4] p-4 lg:p-6"
+      className="flex min-w-0 flex-1 flex-col bg-[#E8ECF4] p-4"
     >
       <div className="mb-4 flex items-center justify-between">
         <span className="text-xs font-medium text-slate-600">
@@ -96,7 +96,11 @@ export function StorefrontPreview({
           <StoreHeader storeName={displayName} header={theme.header} />
           <HeroSection storeName={displayName} hero={theme.hero} />
           <FeaturedProducts products={theme.products} />
-          <StoreFooter storeName={displayName} footer={theme.footer} />
+          <StoreFooter
+            storeName={displayName}
+            footer={theme.footer}
+            navItems={theme.header.navItems}
+          />
         </div>
       </div>
     </section>

@@ -12,6 +12,7 @@ export function ThemeEditor() {
     previewMode,
     setPreviewMode,
     updateField,
+    resetTheme,
   } = useThemeEditor();
 
   return (
@@ -21,6 +22,7 @@ export function ThemeEditor() {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         onUpdateField={updateField}
+        onReset={resetTheme}
       />
       <StorefrontPreview
         theme={theme}

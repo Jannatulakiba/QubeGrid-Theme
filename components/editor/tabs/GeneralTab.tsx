@@ -21,36 +21,53 @@ const FONT_SELECT_OPTIONS = Object.values(FONT_OPTIONS).map((font) => ({
 
 export function GeneralTab({ general, onChange }: GeneralTabProps) {
   return (
-    <div className="space-y-4">
-      <TextField
-        label="Store Name"
-        value={general.storeName}
-        onChange={(value) => onChange("storeName", value)}
-        placeholder="Enter store name"
-        maxLength={60}
-      />
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Store identity
+        </h2>
+        <TextField
+          label="Store Name"
+          value={general.storeName}
+          onChange={(value) => onChange("storeName", value)}
+          placeholder="Enter store name"
+          maxLength={60}
+          helperText="Shown in the header, hero badge and footer."
+        />
+      </section>
 
-      <ColorField
-        label="Primary Color"
-        value={general.primaryColor}
-        fallback={DEFAULT_THEME.general.primaryColor}
-        onChange={(value) => onChange("primaryColor", value)}
-      />
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Colors
+        </h2>
+        <ColorField
+          label="Primary Color"
+          value={general.primaryColor}
+          fallback={DEFAULT_THEME.general.primaryColor}
+          onChange={(value) => onChange("primaryColor", value)}
+          helperText="Buttons, links and the announcement bar. Text on it is chosen automatically for contrast."
+        />
+        <ColorField
+          label="Secondary Color"
+          value={general.secondaryColor}
+          fallback={DEFAULT_THEME.general.secondaryColor}
+          onChange={(value) => onChange("secondaryColor", value)}
+          helperText="Accent chips such as price tags and hero badges."
+        />
+      </section>
 
-      <ColorField
-        label="Secondary Color"
-        value={general.secondaryColor}
-        fallback={DEFAULT_THEME.general.secondaryColor}
-        onChange={(value) => onChange("secondaryColor", value)}
-      />
-
-      <SelectField<FontOptionId>
-        label="Typography"
-        value={general.font}
-        options={FONT_SELECT_OPTIONS}
-        onChange={(value) => onChange("font", value)}
-        helperText="Applied to headings and storefront body copy."
-      />
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Typography
+        </h2>
+        <SelectField<FontOptionId>
+          label="Font Pairing"
+          value={general.font}
+          options={FONT_SELECT_OPTIONS}
+          onChange={(value) => onChange("font", value)}
+          helperText="Applied to headings and storefront body copy."
+        />
+      </section>
     </div>
   );
 }
