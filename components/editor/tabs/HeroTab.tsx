@@ -4,6 +4,7 @@ import { TextAreaField } from "@/components/ui/TextAreaField";
 import { TextField } from "@/components/ui/TextField";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { UrlField } from "@/components/ui/UrlField";
+import { DEFAULT_THEME } from "@/lib/default-theme";
 import type { HeroConfig } from "@/types/theme";
 
 interface HeroTabProps {
@@ -52,8 +53,8 @@ export function HeroTab({ hero, onChange }: HeroTabProps) {
           kind="image"
           value={hero.imageUrl}
           onChange={(value) => onChange("imageUrl", value)}
-          placeholder="/images/portkit-hero.svg or https://..."
-          helperText="Shown behind a dark scrim; broken URLs fall back to the default artwork."
+          placeholder={`${DEFAULT_THEME.hero.imageUrl} or https://...`}
+          helperText="Shown in the hero photo column; invalid or broken URLs fall back to the default photo."
         />
       </section>
 

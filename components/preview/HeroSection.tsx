@@ -11,9 +11,11 @@ interface HeroSectionProps {
 }
 
 /**
- * Cohesive deep-navy hero with subtle primary-color gradient, white text,
- * secondary accent pill, strong-contrast CTA button, and clean SVG artwork
- * in a two-column `@lg` layout (text-only stacked on mobile).
+ * Cohesive deep-navy hero: text column with a navy gradient overlay (so the
+ * heading stays readable over any background), secondary accent pill and a
+ * strong-contrast CTA, plus the photo in its own rounded, `object-cover`
+ * column. Layout is container-query driven: two columns at `@lg`, stacked
+ * with the photo below the text (fixed 3:2 ratio) on narrower containers.
  */
 export function HeroSection({ storeName, hero }: HeroSectionProps) {
   if (!hero.enabled) {
@@ -36,9 +38,14 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
           "linear-gradient(135deg, #16203A 0%, color-mix(in srgb, var(--theme-primary) 28%, #16203A) 100%)",
       }}
     >
-      <div className="flex flex-col justify-center px-6 py-10 text-white @lg:px-10 @lg:py-14">
+      <div className="relative z-10 flex flex-col justify-center px-6 py-10 text-white @lg:px-10 @lg:py-14">
+        {/* Navy gradient overlay on the text side keeps the heading legible. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#16203A] via-[#16203A]/95 to-[#16203A]/55"
+        />
         <span
-          className="inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide"
+          className="inline-flex w-fit max-w-full rounded-full px-3 py-1 text-xs font-semibold tracking-wide break-words"
           style={{
             backgroundColor: "var(--theme-secondary)",
             color: "var(--theme-secondary-contrast)",
@@ -71,13 +78,17 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
         </div>
       </div>
 
-      <div className="hidden bg-[#16203A] @lg:block">
-        <SafeImage
-          src={hero.imageUrl}
-          fallbackSrc={DEFAULT_THEME.hero.imageUrl}
-          alt={`${storeName} hero background`}
-          className="h-full w-full object-cover"
-        />
+      {/* Photo column: fixed 3:2 frame while stacked, full column height at @lg. */}
+      <div className="px-4 pb-4 @lg:p-3">
+        <div className="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#16203A] ring-1 ring-white/10 @lg:aspect-auto @lg:h-full">
+          <SafeImage
+            src={hero.imageUrl}
+            fallbackSrc={DEFAULT_THEME.hero.imageUrl}
+            alt={`${storeName} hero image`}
+            loading="eager"
+            className="h-full w-full object-cover"
+          />
+        </div>
       </div>
     </section>
   );

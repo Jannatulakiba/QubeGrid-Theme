@@ -77,5 +77,21 @@
   - Browser E2E (fresh `next start`, headless Chrome): **20/20 pass** with updated selectors for the new labels — one intermediate run against a stale orphaned server failed 19/20 and was discarded; a clean server was then started and passed.
   - Layout measured in-browser at 1440×900: page overflow 0, wrapper overflow 0, grid inside card bounds; desktop + mobile screenshots visually checked against the wireframe.
 - **Incident noted:** an orphaned `next-server` child survived killing the `npx` wrapper (port 3001 EADDRINUSE) — later servers were stopped by PID; the pre-existing server on port 3000 was never touched.
-- **Remaining work:** README, deployment + T19, commit/push — all need approval.
+- **Remaining work:** deployment + T19, commit/push — all need approval.
 - **AI assistance:** wireframe interpretation and edits produced with AI assistance; all checks executed and outputs recorded above.
+
+## Phase 5 — Visual Polish & README (Completed)
+- **Files updated:**
+  - `app/globals.css`, `public/images/portkit-hero.svg`: Added `.thin-scrollbar` styling and cleaned hero SVG to `#16203A`, `#2743D6`, and `#FFC933` only.
+  - `components/editor/{ThemeEditor,CustomizationPanel}.tsx`, `components/ui/*`, `components/editor/tabs/*`: Slim dark top bar with segmented `Desktop` / `Mobile` pill control, single-row horizontally scrollable pill tabs, `44px` (`h-11`) inputs with soft borders, section dividers, and uncramped labeled Primary/Secondary color swatches.
+  - `components/preview/{StorefrontPreview,HeroSection,FeaturedProducts,StoreFooter}.tsx`: Soft gray preview canvas with white card (`375px` rounded frame in Mobile mode), deep-navy + primary gradient hero, consistent-height product cards with hover lift, and three-column footer.
+  - `README.md`: Replaced template with full setup instructions, component architecture, state management & `localStorage` lifecycle, verified check outputs, and AI assistance disclosure.
+- **Checks run & actual results:**
+  - `npm run lint`: Passed (0 errors, 1 intentional `@next/next/no-img-element` warning in `components/ui/SafeImage.tsx`).
+  - `npx tsc --noEmit`: Passed (0 errors).
+  - `npm run build`: Passed (Next.js 16.5.1 Turbopack; static `/` and `/_not-found`).
+  - Visual screenshots verified at desktop (`1440x900`) and mobile (`390x844`).
+- **Remaining external deliverables:**
+  - Commit and push source code to GitHub.
+  - Deploy to Vercel, add the live URL to `README.md`, and verify in incognito (T19).
+  - Submit via the assessment Google Form.

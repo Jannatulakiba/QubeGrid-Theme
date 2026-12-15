@@ -3,6 +3,7 @@
 import { LinkListEditor } from "@/components/ui/LinkListEditor";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { UrlField } from "@/components/ui/UrlField";
+import { DEFAULT_THEME } from "@/lib/default-theme";
 import type { HeaderConfig } from "@/types/theme";
 
 interface HeaderTabProps {
@@ -25,7 +26,7 @@ export function HeaderTab({ header, onChange }: HeaderTabProps) {
           kind="image"
           value={header.logoUrl}
           onChange={(value) => onChange("logoUrl", value)}
-          placeholder="/images/portkit-logo.svg or https://..."
+          placeholder={`${DEFAULT_THEME.header.logoUrl} or https://...`}
           helperText="Broken or empty URLs fall back to the default PortKit mark."
         />
       </section>

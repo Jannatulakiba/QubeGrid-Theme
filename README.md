@@ -67,6 +67,27 @@ Verified commands on the current codebase:
 - **Scope**: Client-side only (no backend/API). Preview links are intentionally inert (`preventDefault`). Optional features such as undo/redo, drag-and-drop reordering, and local file upload are not included.
 - **AI Assistance**: Implemented with AI assistance (Antigravity); all generated code, visual polish, and build/lint/typecheck outputs were directly reviewed and verified.
 
+## Image credits
+
+Hero and product photography comes from [Pexels](https://www.pexels.com/) under the free Pexels license (free for commercial use, no attribution required).
+
+| File | Subject | Used for |
+|---|---|---|
+| `public/images/p1.jpg` | Laptop on a desk stand | Default hero image (`lib/default-theme.ts`) |
+| `public/images/p6.jpg` | Wall chargers in a power strip | PortKit 65W GaN Charger |
+| `public/images/p5.jpg` | USB cable connector | Braided USB-C Cable |
+| `public/images/p4.jpg` | Power bank with cables | Slim MagPower 10K |
+| `public/images/p3.jpg` | Wireless earbuds | Pulse ANC Earbuds |
+| `public/images/p7.jpg` | Multi-port power strip | 7-in-1 Aluminum Hub |
+| `public/images/p8.jpg` | Laptop raised on a desk stand | Weighted Desk Stand |
+| `public/images/p9.jpg` | Headphones on a wooden desk stand | `PRODUCT_IMAGE_FALLBACK` (shown if a product image fails to load) |
+| `public/images/p2.jpg` | Car wheel | Reserved — no matching product, not referenced |
+
+> **TODO:** add the photographer name and the Pexels photo URL for each file above.
+> **TODO:** re-encode `p7.jpg` (876 KB), `p8.jpg` (2.1 MB) and `p9.jpg` (2.5 MB) — they are full-resolution originals and should be resized to ~1200 px wide for production.
+
+Every image path is declared once: product images and the fallback in `lib/mock-products.ts`, the hero and logo in `lib/default-theme.ts`. Components read them from those modules instead of hardcoding paths. The original placeholder SVGs (`gan-charger.svg`, `usbc-cable.svg`, `power-bank.svg`, `earbuds.svg`, `usb-hub.svg`, `phone-stand.svg`, `portkit-hero.svg`) are kept in `public/images/` but no longer referenced; `portkit-logo.svg` is still the store logo.
+
 ## Live Demo
 
 - Deployed URL: _Pending Vercel deployment_

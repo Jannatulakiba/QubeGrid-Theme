@@ -8,6 +8,8 @@ interface SafeImageProps {
   fallbackSrc: string;
   alt: string;
   className?: string;
+  /** Above-the-fold imagery uses "eager"; grids use "lazy". */
+  loading?: "eager" | "lazy";
 }
 
 export function SafeImage({
@@ -15,6 +17,7 @@ export function SafeImage({
   fallbackSrc,
   alt,
   className = "",
+  loading,
 }: SafeImageProps) {
   const sanitized = sanitizeImageUrl(src, fallbackSrc);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -40,6 +43,7 @@ export function SafeImage({
       src={activeSrc}
       alt={alt}
       className={className}
+      loading={loading}
       onError={() => {
         if (!isPrimaryFailed && sanitized !== fallbackSrc) {
           setFailedSrc(sanitized);

@@ -51,7 +51,9 @@ export const DEFAULT_THEME: ThemeConfig = {
     heading: "Compact power for every desk and carry.",
     subheading:
       "Precision GaN chargers, 240W braided cables, and modular USB-C gear built for daily travel.",
-    imageUrl: "/images/portkit-hero.svg",
+    // Single source of truth for the default hero photo (see README
+    // "Image credits"). Components read this from DEFAULT_THEME.
+    imageUrl: "/images/p1.jpg",
     buttonText: "Shop Essentials",
     buttonUrl: "#products",
     enabled: true,

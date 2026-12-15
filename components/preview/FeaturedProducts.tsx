@@ -1,7 +1,7 @@
 "use client";
 
 import { SafeImage } from "@/components/ui/SafeImage";
-import { MOCK_PRODUCTS } from "@/lib/mock-products";
+import { MOCK_PRODUCTS, PRODUCT_IMAGE_FALLBACK } from "@/lib/mock-products";
 import { clampProductCount } from "@/lib/theme-utils";
 import type { Product, ProductsConfig } from "@/types/theme";
 
@@ -57,16 +57,19 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
           {selectedProducts.map((product) => (
             <article
               key={product.id}
-              className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
-              <SafeImage
-                src={product.imageUrl}
-                fallbackSrc="/images/gan-charger.svg"
-                alt={product.title}
-                className="h-40 w-full rounded-lg bg-slate-50 object-cover"
-              />
+              <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl border border-slate-200/70 bg-slate-50">
+                <SafeImage
+                  src={product.imageUrl}
+                  fallbackSrc={PRODUCT_IMAGE_FALLBACK}
+                  alt={`${product.title} — ${product.spec}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                />
+              </div>
               <h4
-                className="mt-4 text-base font-semibold leading-snug break-words text-[#16203A]"
+                className="mt-4 line-clamp-2 min-h-[2.75rem] text-base font-semibold leading-snug break-words text-[#16203A]"
                 style={{ fontFamily: "var(--theme-heading-font)" }}
               >
                 {product.title}
