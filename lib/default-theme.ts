@@ -38,7 +38,7 @@ export const DEFAULT_THEME: ThemeConfig = {
     font: "space-grotesk-figtree",
   },
   header: {
-    logoUrl: "/images/portkit-logo.svg",
+    logoUrl: "/images/p1.jpg",
     navItems: [
       { id: "nav-chargers", label: "Chargers", url: "#products" },
       { id: "nav-cables", label: "Cables", url: "#products" },
@@ -53,7 +53,7 @@ export const DEFAULT_THEME: ThemeConfig = {
       "Precision GaN chargers, 240W braided cables, and modular USB-C gear built for daily travel.",
     // Single source of truth for the default hero photo (see README
     // "Image credits"). Components read this from DEFAULT_THEME.
-    imageUrl: "/images/p1.jpg",
+    imageUrl: "/images/p7.jpg",
     buttonText: "Shop Essentials",
     buttonUrl: "#products",
     enabled: true,

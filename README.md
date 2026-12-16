@@ -73,12 +73,12 @@ Hero and product photography comes from [Pexels](https://www.pexels.com/) under 
 
 | File | Subject | Used for |
 |---|---|---|
-| `public/images/p1.jpg` | Laptop on a desk stand | Default hero image (`lib/default-theme.ts`) |
+| `public/images/p1.jpg` | Laptop on a desk stand | Default store logo (`lib/default-theme.ts`) |
 | `public/images/p6.jpg` | Wall chargers in a power strip | PortKit 65W GaN Charger |
 | `public/images/p5.jpg` | USB cable connector | Braided USB-C Cable |
 | `public/images/p4.jpg` | Power bank with cables | Slim MagPower 10K |
 | `public/images/p3.jpg` | Wireless earbuds | Pulse ANC Earbuds |
-| `public/images/p7.jpg` | Multi-port power strip | 7-in-1 Aluminum Hub |
+| `public/images/p7.jpg` | Multi-port power strip | Default hero image (`lib/default-theme.ts`) & 7-in-1 Aluminum Hub |
 | `public/images/p8.jpg` | Laptop raised on a desk stand | Weighted Desk Stand |
 | `public/images/p9.jpg` | Headphones on a wooden desk stand | `PRODUCT_IMAGE_FALLBACK` (shown if a product image fails to load) |
 | `public/images/p2.jpg` | Car wheel | Reserved — no matching product, not referenced |
