@@ -10,12 +10,18 @@ interface HeroSectionProps {
   hero: HeroConfig;
 }
 
+// Decorative spec chips (not controls). Hidden on narrow containers.
+const SPEC_CHIPS = [
+  { label: "65W GaN", className: "top-10 right-10", delay: "0s" },
+  { label: "240W Cable", className: "top-1/2 right-24", delay: "1.2s" },
+  { label: "USB-C PD 3.0", className: "bottom-12 right-12", delay: "2.4s" },
+];
+
 /**
- * Cohesive deep-navy hero: text column with a navy gradient overlay (so the
- * heading stays readable over any background), secondary accent pill and a
- * strong-contrast CTA, plus the photo in its own rounded, `object-cover`
- * column. Layout is container-query driven: two columns at `@lg`, stacked
- * with the photo below the text (fixed 3:2 ratio) on narrower containers.
+ * Full-bleed hero. The photo comes from the theme state (Hero tab Image URL)
+ * and is the section background, with a slow Ken Burns zoom. Navy overlays
+ * keep the text readable on any image. Text fades up in sequence. Layout is
+ * container-query driven so Mobile preview really changes.
  */
 export function HeroSection({ storeName, hero }: HeroSectionProps) {
   if (!hero.enabled) {
@@ -32,42 +38,83 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
   return (
     <section
       aria-label="Hero banner"
-      className="mx-4 my-6 grid grid-cols-1 overflow-hidden rounded-2xl border border-white/10 shadow-sm @lg:mx-8 @lg:my-8 @lg:grid-cols-2"
-      style={{
-        background:
-          "linear-gradient(135deg, #16203A 0%, color-mix(in srgb, var(--theme-primary) 28%, #16203A) 100%)",
-      }}
+      className="relative isolate mx-4 my-6 flex min-h-[420px] items-center overflow-hidden rounded-2xl bg-[#16203A] shadow-sm @lg:mx-8 @lg:my-8 @lg:min-h-[540px]"
     >
-      <div className="relative z-10 flex flex-col justify-center px-6 py-10 text-white @lg:px-10 @lg:py-14">
-        {/* Navy gradient overlay on the text side keeps the heading legible. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#16203A] via-[#16203A]/95 to-[#16203A]/55"
-        />
+      <SafeImage
+        src={hero.imageUrl}
+        fallbackSrc={DEFAULT_THEME.hero.imageUrl}
+        alt=""
+        loading="eager"
+        className="hero-kenburns absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+
+      {/* Narrow containers: flat tint. Wide containers: left-to-right fade. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[#16203A]/75 @lg:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#16203A] via-[#16203A]/80 to-[#16203A]/10 @lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -right-24 -bottom-24 -z-10 h-72 w-72 rounded-full opacity-30 blur-3xl"
+        style={{ backgroundColor: "var(--theme-primary)" }}
+      />
+
+      {/* Floating spec chips: decorative, wide containers only */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden @3xl:block">
+        {SPEC_CHIPS.map((chip) => (
+          <span
+            key={chip.label}
+            className={`hero-float absolute rounded-full border border-white/25 bg-white/15 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md ${chip.className}`}
+            style={{ animationDelay: chip.delay }}
+          >
+            <span
+              className="mr-2 inline-block h-2 w-2 rounded-full align-middle"
+              style={{ backgroundColor: "var(--theme-secondary)" }}
+            />
+            {chip.label}
+          </span>
+        ))}
+      </div>
+
+      <div className="relative z-10 w-full px-6 py-12 text-white @lg:px-12 @lg:py-16">
         <span
-          className="inline-flex w-fit max-w-full rounded-full px-3 py-1 text-xs font-semibold tracking-wide break-words"
+          className="hero-fade-up inline-flex w-fit max-w-full rounded-full px-3 py-1 text-xs font-semibold tracking-wide break-words"
           style={{
             backgroundColor: "var(--theme-secondary)",
             color: "var(--theme-secondary-contrast)",
+            animationDelay: "0.05s",
           }}
         >
           {storeName} Essentials
         </span>
         <h2
-          className="mt-4 max-w-xl text-2xl font-bold tracking-tight break-words text-white @lg:text-4xl"
-          style={{ fontFamily: "var(--theme-heading-font)" }}
+          className="hero-fade-up mt-5 max-w-xl text-3xl leading-tight font-bold tracking-tight break-words text-white @lg:text-5xl"
+          style={{
+            fontFamily: "var(--theme-heading-font)",
+            animationDelay: "0.2s",
+          }}
         >
           {heading}
         </h2>
-        <p className="mt-3 max-w-lg text-base leading-relaxed break-words text-slate-200">
+        <p
+          className="hero-fade-up mt-4 max-w-lg text-base leading-relaxed break-words text-slate-200 @lg:text-lg"
+          style={{ animationDelay: "0.35s" }}
+        >
           {subheading}
         </p>
-        <div className="mt-7">
+        <div
+          className="hero-fade-up mt-8"
+          style={{ animationDelay: "0.5s" }}
+        >
           <a
             href={safeButtonHref}
             title={`Preview link: ${safeButtonHref}`}
             onClick={(e) => e.preventDefault()}
-            className="inline-flex max-w-full items-center rounded-xl px-5 py-3 text-sm font-semibold break-words ring-1 ring-white/25 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="inline-flex max-w-full items-center rounded-xl px-6 py-3 text-sm font-semibold break-words shadow-lg ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:opacity-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             style={{
               backgroundColor: "var(--theme-primary)",
               color: "var(--theme-primary-contrast)",
@@ -75,19 +122,6 @@ export function HeroSection({ storeName, hero }: HeroSectionProps) {
           >
             {buttonText}
           </a>
-        </div>
-      </div>
-
-      {/* Photo column: fixed 3:2 frame while stacked, full column height at @lg. */}
-      <div className="px-4 pb-4 @lg:p-3">
-        <div className="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#16203A] ring-1 ring-white/10 @lg:aspect-auto @lg:h-full">
-          <SafeImage
-            src={hero.imageUrl}
-            fallbackSrc={DEFAULT_THEME.hero.imageUrl}
-            alt={`${storeName} hero image`}
-            loading="eager"
-            className="h-full w-full object-cover"
-          />
         </div>
       </div>
     </section>

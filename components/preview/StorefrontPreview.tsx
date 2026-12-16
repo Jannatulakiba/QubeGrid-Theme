@@ -1,5 +1,6 @@
 "use client";
-
+import { CategoryShowcase } from "@/components/preview/CategoryShowcase";
+import { ValueBar } from "@/components/preview/ValueBar";
 import type { CSSProperties } from "react";
 import { FeaturedProducts } from "@/components/preview/FeaturedProducts";
 import { HeroSection } from "@/components/preview/HeroSection";
@@ -74,7 +75,10 @@ export function StorefrontPreview({
       >
         <StoreHeader storeName={displayName} header={theme.header} />
         <HeroSection storeName={displayName} hero={theme.hero} />
+        <ValueBar />
+        <CategoryShowcase />
         <FeaturedProducts products={theme.products} />
+        
         <StoreFooter
           storeName={displayName}
           footer={theme.footer}

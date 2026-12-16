@@ -30,17 +30,25 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
     <section
       id="products"
       aria-label={heading}
-      className="px-6 py-10 @lg:px-10 @lg:py-12"
+      className="px-4 py-10 @lg:px-8 @lg:py-14"
     >
-      <div className="mb-6 flex items-center justify-between gap-3">
-        <h3
-          className="min-w-0 text-xl font-bold tracking-tight break-words text-[#16203A] @lg:text-2xl"
-          style={{ fontFamily: "var(--theme-heading-font)" }}
-        >
-          {heading}
-        </h3>
+      <div className="mb-7 flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p
+            className="text-xs font-semibold tracking-widest uppercase"
+            style={{ color: "var(--theme-primary)" }}
+          >
+            Best sellers
+          </p>
+          <h2
+            className="mt-2 text-2xl font-bold tracking-tight break-words text-[#16203A] @lg:text-3xl"
+            style={{ fontFamily: "var(--theme-heading-font)" }}
+          >
+            {heading}
+          </h2>
+        </div>
         <span
-          className="h-1 w-12 shrink-0 rounded-full"
+          className="mb-2 h-1 w-12 shrink-0 rounded-full"
           style={{ backgroundColor: "var(--theme-primary)" }}
           aria-hidden="true"
         />
@@ -57,39 +65,50 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
           {selectedProducts.map((product) => (
             <article
               key={product.id}
-              className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 shadow-2xs transition duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl border border-slate-200/70 bg-slate-50">
+              <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-slate-50">
                 <SafeImage
                   src={product.imageUrl}
                   fallbackSrc={PRODUCT_IMAGE_FALLBACK}
-                  alt={`${product.title} — ${product.spec}`}
+                  alt={`${product.title} - ${product.spec}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                 />
-              </div>
-              <h4
-                className="mt-4 line-clamp-2 min-h-[2.75rem] text-base font-semibold leading-snug break-words text-[#16203A]"
-                style={{ fontFamily: "var(--theme-heading-font)" }}
-              >
-                {product.title}
-              </h4>
-              <span className="mt-2 inline-flex w-fit max-w-full items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-                <span className="truncate">{product.spec}</span>
-              </span>
-              <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-                <span className="text-base font-bold text-[#16203A]">
-                  {product.price}
-                </span>
                 <span
-                  className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-semibold"
+                  className="absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide"
                   style={{
-                    backgroundColor: "var(--theme-primary)",
-                    color: "var(--theme-primary-contrast)",
+                    backgroundColor: "var(--theme-secondary)",
+                    color: "var(--theme-secondary-contrast)",
                   }}
                 >
-                  View
+                  Featured
                 </span>
+              </div>
+              <div className="flex flex-1 flex-col px-1 pt-4 pb-1">
+                <h3
+                  className="line-clamp-2 min-h-[2.75rem] text-base font-semibold leading-snug break-words text-[#16203A]"
+                  style={{ fontFamily: "var(--theme-heading-font)" }}
+                >
+                  {product.title}
+                </h3>
+                <span className="mt-2 inline-flex w-fit max-w-full items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                  <span className="truncate">{product.spec}</span>
+                </span>
+                <div className="mt-auto flex items-center justify-between gap-2 pt-5">
+                  <span className="text-lg font-bold text-[#16203A]">
+                    {product.price}
+                  </span>
+                  <span
+                    className="inline-flex items-center rounded-lg px-3.5 py-2 text-xs font-semibold"
+                    style={{
+                      backgroundColor: "var(--theme-primary)",
+                      color: "var(--theme-primary-contrast)",
+                    }}
+                  >
+                    View
+                  </span>
+                </div>
               </div>
             </article>
           ))}
