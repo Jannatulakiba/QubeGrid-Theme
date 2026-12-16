@@ -9,7 +9,9 @@ import { StoreHeader } from "@/components/preview/StoreHeader";
 import { DEFAULT_THEME, FONT_OPTIONS } from "@/lib/default-theme";
 import { getContrastTextColor, normalizeHexColor } from "@/lib/theme-utils";
 import type { PreviewMode, ThemeConfig } from "@/types/theme";
-
+import { Faq } from "@/components/preview/Faq";
+import { Reviews } from "@/components/preview/Reviews";
+import { ShopByUse } from "@/components/preview/ShopByUse";
 interface StorefrontPreviewProps {
   theme: ThemeConfig;
   previewMode: PreviewMode;
@@ -73,12 +75,14 @@ export function StorefrontPreview({
             : "max-w-full rounded-xl border border-slate-200/80 shadow-sm"
         }`}
       >
-        <StoreHeader storeName={displayName} header={theme.header} />
+                <StoreHeader storeName={displayName} header={theme.header} />
         <HeroSection storeName={displayName} hero={theme.hero} />
         <ValueBar />
         <CategoryShowcase />
         <FeaturedProducts products={theme.products} />
-        
+        <ShopByUse />
+        <Reviews />
+        <Faq />
         <StoreFooter
           storeName={displayName}
           footer={theme.footer}
